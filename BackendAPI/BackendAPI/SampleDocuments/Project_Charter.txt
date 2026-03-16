@@ -1,0 +1,35 @@
+PROJECT CHARTER
+===============
+
+Project Name:  Document Management System
+Version:       1.0
+Date:          2025-11-01
+
+1. PURPOSE
+----------
+This project delivers a web interface that allows users to view and download
+documents managed through a REST API backend.
+
+2. SCOPE
+--------
+In scope:
+  - REST API endpoints for listing and downloading documents
+  - A browser-based frontend for viewing the document catalogue
+  - Download functionality for all listed documents
+
+Out of scope:
+  - Document upload / editing
+  - User authentication and authorisation
+  - Long-term persistent storage
+
+3. STAKEHOLDERS
+---------------
+  - Product Owner:   Engineering Lead
+  - Development:     Backend & Frontend Teams
+  - QA:              Quality Assurance Team
+
+4. DELIVERABLES
+---------------
+  - GET /api/documents        (document catalogue)
+  - GET /api/documents/{id}/download  (file download)
+  - Static web frontend served from the API host

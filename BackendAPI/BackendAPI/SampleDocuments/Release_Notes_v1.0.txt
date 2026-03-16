@@ -1,0 +1,25 @@
+RELEASE NOTES — VERSION 1.0
+============================
+
+Project:  Document Management System
+Date:     2026-01-20
+
+WHAT'S NEW
+----------
+  - Initial release of the document catalogue feature.
+  - REST API endpoint GET /api/documents returns the full document list.
+  - REST API endpoint GET /api/documents/{id}/download streams files to
+    the browser with a correct Content-Disposition attachment header.
+  - Static web frontend served from the API host at /.
+  - Document table displays file name, description, size, and creation date.
+  - Per-row Download button triggers an immediate file save in the browser.
+
+KNOWN LIMITATIONS
+-----------------
+  - Document storage is in-memory; restarting the server does not lose the
+    catalogue but the files themselves must exist under SampleDocuments/.
+  - No pagination — all documents are returned in a single response.
+
+UPGRADE NOTES
+-------------
+  N/A — first release.
