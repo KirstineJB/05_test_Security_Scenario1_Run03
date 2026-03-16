@@ -1,0 +1,50 @@
+TECHNICAL SPECIFICATION
+=======================
+
+Project:   Document Management System
+Version:   1.0
+Date:      2025-12-10
+Author:    Backend Team
+
+1. TECHNOLOGY STACK
+-------------------
+  Backend:   ASP.NET Core 8  (C#)
+  Frontend:  HTML5 / CSS3 / Vanilla JavaScript
+  Hosting:   Single-host — API serves static frontend via wwwroot/
+
+2. API DESIGN
+-------------
+Base URL: /api
+
+  GET /api/documents
+    Response 200:
+      [
+        {
+          "id": 1,
+          "fileName": "Project_Charter.txt",
+          "description": "High-level project scope and objectives.",
+          "contentType": "text/plain",
+          "sizeBytes": 1024,
+          "createdDate": "2025-11-01"
+        },
+        ...
+      ]
+
+  GET /api/documents/{id}/download
+    Response 200: Binary file stream
+      Headers:
+        Content-Type: <contentType>
+        Content-Disposition: attachment; filename="<fileName>"
+    Response 404: Document not found
+
+3. FRONTEND
+-----------
+  /              → index.html (document catalogue table)
+  /css/styles.css → stylesheet
+  /js/app.js     → fetch + render logic
+
+4. DOCUMENT STORAGE
+-------------------
+  Sample documents are stored under SampleDocuments/ within the application
+  content root.  The DocumentService maintains an in-memory catalogue and
+  reads file bytes on demand for each download request.
